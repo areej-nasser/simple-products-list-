@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axiosInstance from "../apis/config";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../store/slices/cart";
 
 export default function ProductDetails() {
   const [product, setProduct] = useState();
   const params = useParams();
 
   console.log(params);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     axiosInstance
@@ -15,8 +18,23 @@ export default function ProductDetails() {
       .catch((error) => console.log(error));
   }, [params]);
 
-  const addToCart = () => {
-    alert("Product added to cart");
+  if (!product) {
+    return <h2 className="text-center mt-5">Loading...</h2>;
+  }
+
+  // console.log(product);
+
+  const handleAddToCart = () => {
+    dispatch(
+      addToCart({
+        productId: product.id,
+        price: product.price,
+        quantity: 1,
+        title: product.title,
+        thumbnail: product.thumbnail,
+      })
+    );
+    // alert("Product added to cart");
   };
 
   return (
@@ -38,7 +56,7 @@ export default function ProductDetails() {
 
               <p className="card-text fw-bold">Price: ${product?.price}</p>
 
-              <button className="btn btn-dark mt-2" onClick={addToCart}>
+              <button className="btn btn-dark mt-2" onClick={handleAddToCart}>
                 Add to Cart
               </button>
 

@@ -6,21 +6,25 @@ import ProductsList from "./pages/ProductsList";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { LanguageProvider } from "./context/Langtheme";
+// import { useState } from "react";
 
 function App() {
   return (
     <>
       <BrowserRouter>
-        <Header />
-        <div className="container my-5">
-          <Routes>
-            <Route path="/" element={<ProductsList />} />
-            <Route path="/product-details/:id" element={<ProductDetails />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </div>
+        <LanguageProvider>
+          <Header />
+          <div className="container my-5">
+            <Routes>
+              <Route path="/" element={<ProductsList />} />
+              <Route path="/product-details/:id" element={<ProductDetails />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </div>
+        </LanguageProvider>
       </BrowserRouter>
     </>
   );

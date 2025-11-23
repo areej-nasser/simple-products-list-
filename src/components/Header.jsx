@@ -1,6 +1,9 @@
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
 export default function Header() {
+  const cart = useSelector((state) => state.cart);
+
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid">
@@ -21,11 +24,20 @@ export default function Header() {
             <Link className="nav-link" to="/">
               Products list
             </Link>
-            <Link className="nav-link" to="/cart">
-              Cart
-            </Link>
             <Link className="nav-link" to="/settings">
               Settings
+            </Link>
+
+            <Link className="nav-link" to="/cart">
+              Cart
+              {cart.totalItems > 0 && (
+                <span
+                  className="badge rounded-pill bg-danger mx-1"
+                  style={{ fontSize: "0.7rem" }}
+                >
+                  {cart.totalItems}
+                </span>
+              )}
             </Link>
           </div>
         </div>
