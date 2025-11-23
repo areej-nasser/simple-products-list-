@@ -1,18 +1,88 @@
-# React + Vite
+# React E-Commerce App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and clean e-commerce application built using **React**, **Redux Toolkit**, **Bootstrap**, and **Bootstrap Icons**.  
+The app allows users to browse products, view product details, add items to a cart, and manage quantities through a responsive UI.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+### Product Listing
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Displays all products with image, title, and price.
+- Each product includes buttons to **view details**.
 
-Note: This will impact Vite dev & build performances.
+### Product Details Page
 
-## Expanding the ESLint configuration
+- Shows a larger product image with full details.
+- Includes price, rating, and description.
+- Includes buttons to **Add to cart**.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Shopping Cart
+
+- Shows all added items with:
+  - product image
+  - title
+  - quantity
+  - price per item
+  - total per item
+- Option to delete items from the cart.
+- Automatically calculates:
+  - **Total items**
+  - **Total price**
+
+### Language Settings
+
+- Simple language switching using React **Context**.
+
+### Register Page
+
+- Clean form with validation for:
+  - email
+  - name
+  - username
+  - password
+  - confirm password
+
+---
+
+## Technologies Used
+
+- **React** – UI components
+- **React Router** – page routing
+- **Redux Toolkit** – global cart state management
+- **Bootstrap 5** – layout & styling
+- **Bootstrap Icons** – icons for better UI
+- **Context API** – language switching
+- **Vite** – fast React development environment
+
+---
+
+## How to run the project
+
+### 1. Install dependencies:
+
+    npm install
+
+### 2. Run the development server:
+
+    npm run dev
+
+### 3. Open the app:
+
+Usually:
+
+    http://localhost:5173
+
+## Things you can test manually
+
+- Add products to the cart from the product page.
+- Go to `/cart`:
+  - Remove items
+  - Check total price updates
+  - See total items update
+- Open a product details page and click "Add to Cart".
+- Change the language from the Settings page.
+- Try using the Register form:
+  - Submit empty → see validation errors
+  - Submit valid info → form resets correctly

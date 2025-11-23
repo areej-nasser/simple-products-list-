@@ -39,6 +39,9 @@ export default function Header() {
                 </span>
               )}
             </Link>
+            <Link className="nav-link" to="/register">
+              Register
+            </Link>
           </div>
         </div>
       </div>

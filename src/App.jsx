@@ -7,6 +7,7 @@ import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./context/Langtheme";
+import Register from "./pages/Register";
 // import { useState } from "react";
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
               <Route path="/product-details/:id" element={<ProductDetails />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/register" element={<Register />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>
